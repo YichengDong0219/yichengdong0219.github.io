@@ -11,7 +11,7 @@
     <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <link rel="preload" as="font" href="assets/fonts/lato-400.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="assets/fonts/lato-700.woff2" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=lato1">
+    <link rel="stylesheet" href="styles.css?v=topics1">
     <script src="content/site-data.js?v=award1" defer></script>
     <script src="site.js?v=sva1" defer></script>
   </head>
@@ -116,35 +116,39 @@
                 <p><time datetime="2026-02">Feb 2026</time>–present</p>
                 <p>Nanjing &amp; Suzhou</p>
               </div>
+              <div class="research-topics">
+                <strong>Topics</strong>
+                <span>VLA</span>
+                <span>Test-Time Scaling</span>
+                <details class="robot-study">
+                  <summary>
+                    Real-World Deployment
+                  </summary>
+                  <p class="robot-study-summary">For SVA, I deployed vision-language-action policies on the AgileX PiPER X. I replayed simulated trajectories on the robot to check scene alignment, sped up inference, and debugged the system during real-world trials. <a href="https://arxiv.org/abs/2607.03751">SVA paper <span aria-hidden="true">↗</span></a></p>
+                  <div class="robot-films">
+                    <figure>
+                      <video controls playsinline preload="none" width="1280" height="720" poster="assets/videos/piper/real-robot-demo.jpg" aria-labelledby="demo-caption" src="assets/videos/piper/real-robot-demo.mp4">
+                        <a href="assets/videos/piper/real-robot-demo.mp4">Open the real-robot demo</a>
+                      </video>
+                      <figcaption id="demo-caption">
+                        <strong>Real-robot demo</strong>
+                        <span>Two arms grasp bottles on the tabletop.</span>
+                      </figcaption>
+                    </figure>
+                    <figure>
+                      <video controls playsinline preload="none" width="1280" height="720" poster="assets/videos/piper/teleoperation.jpg" aria-labelledby="teleop-caption" src="assets/videos/piper/teleoperation.mp4">
+                        <a href="assets/videos/piper/teleoperation.mp4">Open the teleoperation video</a>
+                      </video>
+                      <figcaption id="teleop-caption">
+                        <strong>Teleoperation</strong>
+                        <span>I guide the gripper to pick up a bottle.</span>
+                      </figcaption>
+                    </figure>
+                  </div>
+                </details>
+              </div>
             </li>
           </ul>
-
-          <details class="robot-study">
-            <summary>
-              <h3>Real-World Deployment</h3>
-            </summary>
-            <p class="robot-study-summary">For SVA, I deployed vision-language-action policies on the AgileX PiPER X. I replayed simulated trajectories on the robot to check scene alignment, sped up inference, and debugged the system during real-world trials. <a href="https://arxiv.org/abs/2607.03751">SVA paper <span aria-hidden="true">↗</span></a></p>
-            <div class="robot-films">
-              <figure>
-                <video controls playsinline preload="none" width="1280" height="720" poster="assets/videos/piper/real-robot-demo.jpg" aria-labelledby="demo-caption" src="assets/videos/piper/real-robot-demo.mp4">
-                  <a href="assets/videos/piper/real-robot-demo.mp4">Open the real-robot demo</a>
-                </video>
-                <figcaption id="demo-caption">
-                  <strong>Real-robot demo</strong>
-                  <span>Two arms grasp bottles on the tabletop.</span>
-                </figcaption>
-              </figure>
-              <figure>
-                <video controls playsinline preload="none" width="1280" height="720" poster="assets/videos/piper/teleoperation.jpg" aria-labelledby="teleop-caption" src="assets/videos/piper/teleoperation.mp4">
-                  <a href="assets/videos/piper/teleoperation.mp4">Open the teleoperation video</a>
-                </video>
-                <figcaption id="teleop-caption">
-                  <strong>Teleoperation</strong>
-                  <span>I guide the gripper to pick up a bottle.</span>
-                </figcaption>
-              </figure>
-            </div>
-          </details>
         </section>
 
         <section id="publications" class="page-section" aria-labelledby="publications-title">
