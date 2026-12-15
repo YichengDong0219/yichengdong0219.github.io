@@ -5,7 +5,7 @@ window.siteContent = {
     {
       date: "2026-12",
       dateLabel: "Dec 2026",
-      venue: "Award",
+      venue: "Award 🥳",
       prefix: "I received the People’s Scholarship from Nanjing University."
     },
     {
