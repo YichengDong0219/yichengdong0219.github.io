@@ -24,7 +24,7 @@ window.siteContent = {
   publications: [
     {
       slug: "sva",
-      category: "Robotics & Embodied Intelligence",
+      category: "Robot Foundation Models",
       venue: "arXiv 2026",
       title: "Look Before You Leap: Distilling Tree Search into Action Evaluation for Frozen VLA Models",
       paperUrl: "https://arxiv.org/abs/2607.03751",

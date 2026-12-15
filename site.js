@@ -109,8 +109,10 @@
           links.append(link(publicationLink.url, publicationLink.label));
         });
 
-        details.append(venue, title, authors, summary, links);
-        entry.append(figure, details);
+        const heading = document.createElement("header");
+        heading.append(venue, title);
+        details.append(authors, summary, links);
+        entry.append(heading, figure, details);
         group.append(entry);
       });
 
