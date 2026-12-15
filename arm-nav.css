@@ -1,0 +1,79 @@
+.arm-nav { display: none; }
+@media screen and (min-width: 1024px) and (min-height: 480px) {
+  body:has(.arm-nav) :is(.site-layout, .site-nav, .footer-inner) {
+    width: min(var(--page-width), 100% - 328px);
+    margin-inline: max(278px, (100% - var(--page-width)) / 2) auto;
+  }
+  .arm-nav {
+    position: fixed;
+    z-index: 4;
+    left: max(6px, (100vw - var(--page-width)) / 2 - 284px);
+    bottom: clamp(0px, 4vh, 60px);
+    display: block;
+    width: 258px;
+    height: 360px;
+    user-select: none;
+  }
+  .arm-nav canvas { position: absolute; inset: 0; pointer-events: none; }
+  .arm-nav a {
+    position: absolute;
+    left: 176px;
+    padding: 10px 2px;
+    transform: translateY(-50%);
+    font: 500 13px/1.4 "Helvetica Neue", sans-serif;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .arm-nav a:is(:hover, :focus-visible, [aria-current]) { color: var(--link); }
+  .arm-nav a[aria-current] { font-weight: 700; }
+  .arm-grip {
+    position: absolute;
+    left: 145px;
+    top: 72px;
+    width: 31px;
+    height: 206px;
+    cursor: grab;
+    touch-action: none;
+  }
+  .arm-grip:active { cursor: grabbing; }
+}
+
+@media screen and (min-width: 1024px) and (max-width: 1199px) and (min-height: 480px) {
+  body:has(.arm-nav) :is(.site-layout, .site-nav, .footer-inner) {
+    width: calc(100% - 252px);
+    margin-left: 222px;
+  }
+  .arm-nav { transform: scale(.8); transform-origin: bottom left; }
+}
+
+.page-puller {
+  position: fixed;
+  top: 0;
+  transform: translate(10%, var(--robot-y, 0px));
+  right: 0;
+  width: clamp(72px, 13vw, 100px);
+  height: auto;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.page-puller.pulling { opacity: 1; }
+.page-puller.celebrating { transform: translate(4%, var(--robot-y, 0px)); }
+@media screen and (min-width: 1200px) and (min-height: 540px) {
+  body:has(.page-puller) :is(.site-layout, .site-nav, .footer-inner) {
+    width: min(var(--page-width), 100% - 436px);
+  }
+  .page-puller {
+    --gutter-right: max(158px, 100% - var(--page-width) - max(278px, (100% - var(--page-width)) / 2));
+    width: min(var(--gutter-right), 36vh);
+
+    pointer-events: auto;
+    cursor: pointer;
+    touch-action: manipulation;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .page-puller { display: none; }
+}
