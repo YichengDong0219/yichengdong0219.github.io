@@ -291,6 +291,9 @@ ul.hero-intro {
   transition: background-color 180ms ease, color 180ms ease, transform 200ms ease;
 }
 
+.hero-links .rednote-icon { border-radius: 5px; }
+.hero-links .x-icon { filter: brightness(0); object-fit: contain; }
+
 .hero-links a:hover { color: var(--link); background: #e1eafb; }
 
 .hero-links li:first-child a {
@@ -978,6 +981,10 @@ ul.hero-intro {
 
 @media (max-width: 540px) {
   .course-notes-list a { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+@media (max-width: 360px) {
+  .hero-links a { padding-inline: 5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
