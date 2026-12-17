@@ -305,7 +305,6 @@ ul.hero-intro {
 }
 
 .hero-links .rednote-icon { border-radius: 5px; }
-.hero-links .x-icon { filter: brightness(0); object-fit: contain; }
 
 .hero-links a:hover { color: var(--link); background: #e1eafb; }
 
