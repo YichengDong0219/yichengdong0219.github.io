@@ -493,3 +493,34 @@
     loadRobots();
   }
 }());
+
+(function initTheme() {
+  const button = document.querySelector(".theme-toggle");
+  if (!button) return;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const root = document.documentElement;
+  let preference;
+  try { preference = localStorage.getItem("site-theme"); } catch {}
+
+  function apply() {
+    const explicit = preference === "dark" || preference === "light";
+    const dark = explicit ? preference === "dark" : system.matches;
+    root.dataset.theme = dark ? "dark" : "light";
+    button.setAttribute("aria-pressed", String(dark));
+    button.title = dark ? "Switch to light mode" : "Switch to dark mode";
+  }
+
+  button.addEventListener("click", () => {
+    preference = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("site-theme", preference); } catch {}
+    apply();
+  });
+  system.addEventListener("change", apply);
+  window.addEventListener("storage", event => {
+    if (event.key !== "site-theme" && event.key !== null) return;
+    preference = event.newValue;
+    apply();
+  });
+  apply();
+  button.hidden = false;
+}());

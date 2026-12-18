@@ -2,6 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <script>
+      // Apply the saved preference before the first paint.
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem("site-theme"); } catch {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Yicheng Dong's personal website">
     <link rel="canonical" href="https://yichengdong0219.github.io/">
@@ -11,9 +22,9 @@
     <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <link rel="preload" as="font" href="assets/fonts/lato-400.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="assets/fonts/lato-700.woff2" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=topics1">
+    <link rel="stylesheet" href="styles.css?v=theme1">
     <script src="content/site-data.js?v=award1" defer></script>
-    <script src="site.js?v=sva1" defer></script>
+    <script src="site.js?v=theme1" defer></script>
   </head>
   <body class="home-page">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -35,6 +46,15 @@
             <a href="#educations">Education</a>
           </div>
         </nav>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <g class="sun">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+            </g>
+            <path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+          </svg>
+        </button>
       </div>
     </header>
 

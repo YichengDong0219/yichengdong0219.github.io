@@ -1031,3 +1031,58 @@ ul.hero-intro {
     transform: none;
   }
 }
+
+/* Midnight blue */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #101722;
+  --ink: #f0f5fc;
+  --text: #ced8e6;
+  --muted: #a2b2c7;
+  --link: #8bbaff;
+  --soft: #1c2a3e;
+  --line: #2a384c;
+}
+
+[data-theme="dark"] .site-header { background: rgb(16 23 34 / 94%); }
+[data-theme="dark"] .hero-links a { color: #c7dcfa; }
+[data-theme="dark"] .hero-links a:hover,
+[data-theme="dark"] .robot-study summary:hover { background: #2b405f; }
+[data-theme="dark"] .hero-links li:first-child a { color: var(--surface); background: #91bfff; }
+[data-theme="dark"] .hero-links li:first-child a:hover { background: #afcfff; }
+[data-theme="dark"] .hero-intro strong { color: var(--ink); }
+[data-theme="dark"] .hero-intro strong.hero-internship { color: #ff9989; }
+[data-theme="dark"] .publication-links a:not(:hover) { border-color: #405777; }
+[data-theme="dark"] :is(.education-logo,.research-experience-logo) img {
+  background: white;
+  padding: 5px;
+  border-radius: 6px;
+}
+
+.theme-toggle:not([hidden]) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--link); border-color: currentColor; }
+.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+[data-theme="dark"] .moon, [data-theme="light"] .sun { display: none; }
+
+@media (max-width: 860px) {
+  .home-page .site-header.nav-enhanced .site-nav { gap: 10px; }
+  .site-name { margin-right: auto; }
+  .nav-toggle { order: 3; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body, .site-header, .theme-toggle, h1, h2, h3, .hero-internship, .hero-intro, .hero-location {
+    transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
+  }
+}
